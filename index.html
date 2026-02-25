@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Web - Laqatrie por AGAPAI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy-dark: #0A1628;
+            --navy-light: #1B2D4F;
+            --gold-primary: #C9A84C;
+            --gold-light: #D4B75C;
+            --gold-hover: #E3C775;
+            --white: #FFFFFF;
+            --off-white: #F8F9FA;
+            --gray-light: #E2E8F0;
+            --gray-text: #64748B;
+            --dark-text: #1E293B;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy-dark);
+            line-height: 1.2;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--gold-primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--gold-hover);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .text-center { text-align: center; }
+        .text-gold { color: var(--gold-primary); }
+        .text-white { color: var(--white); }
+        
+        .section-padding { padding: 100px 0; }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-text);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* 1. HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 150px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(201,168,76,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-logo-svg {
+            max-width: 300px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+        }
+
+        .hero-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        
+        .hero-meta span.divider {
+            width: 4px;
+            height: 4px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+        }
+
+        /* 2. SOBRE EL PROYECTO */
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(10, 22, 40, 0.05);
+            text-align: center;
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(10, 22, 40, 0.08);
+            border-color: var(--gold-primary);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(201,168,76,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--gold-primary);
+        }
+
+        /* 3. ALCANCE */
+        .scope-section {
+            background-color: var(--white);
+        }
+        
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .scope-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: var(--off-white);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .scope-item:hover {
+            background: var(--navy-dark);
+            color: var(--white);
+        }
+
+        .scope-item:hover h4 { color: var(--gold-primary); }
+        .scope-item:hover p { color: rgba(255,255,255,0.8); }
+
+        .scope-item svg {
+            flex-shrink: 0;
+            color: var(--gold-primary);
+            width: 24px;
+            height: 24px;
+        }
+
+        .scope-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            transition: var(--transition);
+        }
+        
+        .scope-item p {
+            font-size: 0.9rem;
+            margin: 0;
+            color: var(--gray-text);
+            transition: var(--transition);
+        }
+
+        /* 4. ROADMAP TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: var(--gold-light);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            border: 4px solid var(--off-white);
+            box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--gold-primary);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .timeline-phase {
+            font-weight: 700;
+            color: var(--navy-dark);
+            font-size: 1.2rem;
+        }
+
+        .timeline-duration {
+            font-size: 0.85rem;
+            background: var(--navy-light);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .ai-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .ai-badge {
+            font-size: 0.75rem;
+            background: rgba(201,168,76,0.1);
+            color: var(--navy-dark);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid rgba(201,168,76,0.3);
+        }
+
+        /* 5. MOCKUP SVG */
+        .mockup-section {
+            background: var(--navy-dark);
+            color: var(--white);
+            overflow: hidden;
+            padding: 80px 0;
+        }
+        
+        .mockup-section .section-title { color: var(--white); }
+        .mockup-section .section-subtitle { color: rgba(255,255,255,0.7); }
+
+        .mockup-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .mockup-browser, .mockup-mobile {
+            transition: transform 0.5s ease;
+        }
+
+        .mockup-browser:hover, .mockup-mobile:hover {
+            transform: translateY(-10px);
+        }
+
+        .mockup-browser svg, .mockup-mobile svg {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 25px 50px rgba(0,0,0,0.5));
+        }
+
+        /* 6. INVERSIÓN */
+        .pricing-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(10, 22, 40, 0.08);
+            border: 1px solid var(--gray-light);
+        }
+
+        .pricing-card.premium {
+            background: linear-gradient(to bottom, var(--white), #fdfbf5);
+            border: 2px solid var(--gold-primary);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-card.premium::before {
+            content: 'Inversión Principal';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-primary);
+            color: var(--white);
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            font-family: 'Playfair Display', serif;
+            margin: 20px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--gray-text);
+            font-family: 'Inter', sans-serif;
+            margin-left: 8px;
+        }
+
+        .pricing-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .pricing-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .pricing-list li:last-child { border-bottom: none; }
+        .pricing-list li svg { color: var(--gold-primary); }
+
+        .payment-terms {
+            margin-top: 25px;
+            background: var(--off-white);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px dashed var(--gold-light);
+        }
+
+        /* 7. POR QUÉ AGAPAI */
+        .why-us {
+            background: var(--navy-dark);
+            color: var(--white);
+        }
+
+        .why-us .section-title { color: var(--white); }
+        .why-us .section-subtitle { color: rgba(255,255,255,0.7); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            transform: rotate(-5deg);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotate(0) scale(1.1);
+            background: var(--gold-primary);
+            color: var(--white);
+        }
+
+        .feature-card h4 {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* 8. PRÓXIMOS PASOS */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .steps-line {
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: var(--gray-light);
+            z-index: 1;
+        }
+
+        .step-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border: 2px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin: 0 auto 20px;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 5px 15px rgba(201,168,76,0.2);
+            transition: var(--transition);
+        }
+
+        .step-item:hover .step-number {
+            background: var(--gold-primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .step-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .step-item p {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+        }
+
+        /* 9. FOOTER */
+        .footer {
+            background: #050b14;
+            color: var(--white);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            max-width: 180px;
+            margin: 0 auto 30px;
+        }
+
+        .footer-info {
+            margin-bottom: 30px;
+        }
+
+        .footer-info h4 {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .footer-info p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 5px;
+        }
+
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold-primary);
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .steps-line { display: none; }
+            .pricing-card.premium { transform: scale(1); }
+            .mockup-container { flex-direction: column; align-items: center; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .timeline::before { left: 15px; }
+            .timeline-dot { left: 6px; }
+            .timeline-item { padding-left: 45px; }
+            .pricing-container { flex-direction: column; }
+            .pricing-card { max-width: 100%; }
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white !important; color: black !important; }
+            .hero, .mockup-section, .why-us, .footer { background: white !important; color: black !important; padding: 40px 0 !important; }
+            .hero h1, .section-title, .hero p, .why-us h4, .why-us p { color: black !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .mockup-section { display: none; } /* Ocultar mockup complejo en impresión */
+            .pricing-card { break-inside: avoid; border: 1px solid #ccc !important; box-shadow: none !important; }
+            .timeline-item { break-inside: avoid; }
+            .hero::before { display: none; }
+            * { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HERO -->
+    <header class="hero">
+        <div class="container reveal">
+            <!-- Laqatrie Logo (Text as SVG) -->
+            <svg class="hero-logo-svg" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" font-family="'Playfair Display', serif" font-size="72" font-style="italic" font-weight="700" fill="#C9A84C">Laqatrie</text>
+                <path d="M 100 85 L 300 85" stroke="#D4B75C" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            
+            <h1>Propuesta de Diseño y Desarrollo Web</h1>
+            <p>Elevando la experiencia del brunch a través de una presencia digital premium, diseñada para cautivar y convertir.</p>
+            
+            <div class="hero-meta">
+                <span>Febrero 2025</span>
+                <span class="divider"></span>
+                <span>Preparado por AGAPAI</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. SOBRE EL PROYECTO -->
+    <section class="section-padding container">
+        <div class="reveal">
+            <h2 class="section-title">El Proyecto</h2>
+            <p class="section-subtitle">Posicionar a Laqatrie no solo como un restaurante, sino como <strong>el destino definitivo de brunch</strong> en la ciudad. Una web que transmita la calidad, el aroma y la exclusividad de cada plato antes del primer bocado.</p>
+        </div>
+
+        <div class="about-cards">
+            <div class="about-card reveal delay-1">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                </div>
+                <h3>Esencia Brunch</h3>
+                <p>Diseño visual enfocado en despertar el apetito. Fotografía destacada, paleta de colores cálida y tipografía elegante que refleja la identidad de Laqatrie.</p>
+            </div>
+            
+            <div class="about-card reveal delay-2">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+                </div>
+                <h3>Experiencia Digital</h3>
+                <p>Navegación fluida e intuitiva, optimizada al 100% para dispositivos móviles, donde ocurre el 80% de la búsqueda de restaurantes.</p>
+            </div>
+            
+            <div class="about-card reveal delay-3">
+                <div class="card-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><mpath d="m12 15-3-3a22 22 0 0 1 3.82-13.04 1 1 0 0 1 1.63 0 22 22 0 0 1 3.82 13.04l-3 3"/><path d="m9 12 6 6"/><path d="M15 12v.01"/><path d="M12 9v.01"/></svg>
+                </div>
+                <h3>Crecimiento</h3>
+                <p>Integración directa con WhatsApp para reservas rápidas, SEO técnico para aparecer en Google, y estructura preparada para campañas futuras.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ALCANCE -->
+    <section class="scope-section section-padding">
+        <div class="container">
+            <div class="reveal">
+                <h2 class="section-title">Alcance del Desarrollo</h2>
+                <p class="section-subtitle">Entregables técnicos y de diseño incluidos en esta propuesta para asegurar un producto digital de primer nivel.</p>
+            </div>
+
+            <div class="scope-grid">
+                <!-- Items -->
+                <div class="scope-item reveal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4>Landing Page Premium</h4>
+                        <p>Diseño de página única (One-Page) de alto impacto con secciones fluidas (Hero, Menú, Nosotros, Contacto).</p>
+                    </div>
+                </div>
+                <div class="scope-item reveal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4>Diseño UI / UX</h4>
+                        <p>Interfaz de usuario personalizada alineada a la marca Laqatrie. Mobile-first (perfecta en celulares).</p>
+                    </div>
+                </div>
+                <div class="scope-item reveal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4>Menú Digital Interactivo</h4>
+                        <p>Sección dedicada para destacar los platos principales, ingredientes y precios de forma elegante.</p>
+                    </div>
+                </div>
+                <div class="scope-item reveal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4>Integración WhatsApp</h4>
+                        <p>Botón flotante y llamadas a la acción directas al WhatsApp del restaurante para reservas y domicilios.</p>
+                    </div>
+                </div>
+                <div class="scope-item reveal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4>Galería de Experiencia</h4>
+                        <p>Módulo visual optimizado para mostrar fotografías de alta calidad de los platos y el local.</p>
+                    </div>
+                </div>
+                <div class="scope-item reveal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4>SEO Básico & Mapa</h4>
+                        <p>Optimización para buscadores (Google) e integración de Google Maps para fácil ubicación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ROADMAP TIMELINE -->
+    <section class="section-padding container">
+        <div class="reveal">
+            <h2 class="section-title">Cronograma y Metodología IA</h2>
+            <p class="section-subtitle">En AGAPAI utilizamos flujos de trabajo potenciados por Inteligencia Artificial para reducir tiempos de entrega manteniendo un estándar de calidad ultra-premium. <strong>Tiempo estimado: 15 días hábiles.</strong></p>
+        </div>
+
+        <div class="timeline">
+            <!-- Phase 1 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="timeline-phase">Fase 1: Descubrimiento & Contenido</span>
+                        <span class="timeline-duration">Días 1 - 4</span>
+                    </div>
+                    <p>Análisis de marca, estructura de navegación, redacción persuasiva de textos y generación de moodboards visuales de referencia.</p>
+                    <div class="ai-badges">
+                        <span class="ai-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> IA: ChatGPT / Claude (Copywriting)</span>
+                        <span class="ai-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> IA: Midjourney (Moodboards)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="timeline-phase">Fase 2: Diseño & Primer Entregable</span>
+                        <span class="timeline-duration">Días 5 - 10</span>
+                    </div>
+                    <p>Construcción del prototipo funcional, aplicación de paleta de colores, tipografías e integración de código limpio.</p>
+                    <div class="ai-badges">
+                        <span class="ai-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg> IA: v0.dev (Prototipado UI)</span>
+                        <span class="ai-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> IA: Claude 3.5 (Desarrollo Web)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="timeline-phase">Fase 3: Revisiones & Ajustes</span>
+                        <span class="timeline-duration">Días 11 - 12</span>
+                    </div>
+                    <p>Revisión en conjunto con el equipo de Laqatrie. Optimización de velocidad de carga y accesibilidad.</p>
+                    <div class="ai-badges">
+                        <span class="ai-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> IA: Lighthouse (Optimización)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="timeline-phase">Fase 4: Lanzamiento Final</span>
+                        <span class="timeline-duration">Días 13 - 15</span>
+                    </div>
+                    <p>Configuración de dominio, hosting seguro y despliegue a producción. Entrega oficial del sitio web.</p>
+                    <div class="ai-badges">
+                        <span class="ai-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Vercel (Cloud Hosting)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MOCKUP VISUAL -->
+    <section class="mockup-section">
+        <div class="container reveal">
+            <h2 class="section-title">Visión Visual</h2>
+            <p class="section-subtitle">Una representación conceptual de cómo se verá Laqatrie en todos los dispositivos.</p>
+            
+            <div class="mockup-container">
+                <!-- Browser Mockup -->
+                <div class="mockup-browser">
+                    <svg viewBox="0 0 800 480" width="700" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="navGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0A1628" />
+                                <stop offset="100%" stop-color="#1B2D4F" />
+                            </linearGradient>
+                            <clipPath id="screenClip"><rect x="0" y="40" width="800" height="440" rx="0"/></clipPath>
+                        </defs>
+                        <!-- Browser Frame -->
+                        <rect width="800" height="480" rx="12" fill="#FFFFFF"/>
+                        <path d="M0 12 C0 5.37 5.37 0 12 0 L788 0 C794.63 0 800 5.37 800 12 L800 40 L0 40 Z" fill="#E2E8F0"/>
+                        <circle cx="24" cy="20" r="6" fill="#FF5F56"/>
+                        <circle cx="44" cy="20" r="6" fill="#FFBD2E"/>
+                        <circle cx="64" cy="20" r="6" fill="#27C93F"/>
+                        <rect x="100" y="12" width="600" height="16" rx="8" fill="#FFFFFF" opacity="0.5"/>
+                        
+                        <!-- Page Content -->
+                        <g clip-path="url(#screenClip)">
+                            <!-- Hero inside mockup -->
+                            <rect x="0" y="40" width="800" height="220" fill="url(#navGrad)"/>
+                            <text x="400" y="130" font-family="'Playfair Display', serif" font-style="italic" font-weight="700" font-size="36" fill="#C9A84C" text-anchor="middle">Laqatrie</text>
+                            <text x="400" y="160" font-family="'Inter', sans-serif" font-weight="300" font-size="14" fill="#FFFFFF" opacity="0.8" text-anchor="middle">Desayunos & Brunch Excepcional</text>
+                            <rect x="340" y="190" width="120" height="30" rx="15" fill="#C9A84C"/>
+                            <text x="400" y="210" font-family="'Inter', sans-serif" font-weight="600" font-size="11" fill="#FFFFFF" text-anchor="middle">Ver Menú</text>
+                            
+                            <!-- Content Section -->
+                            <rect x="0" y="260" width="800" height="220" fill="#F8F9FA"/>
+                            
+                            <!-- Cards -->
+                            <g transform="translate(60, 220)">
+                                <rect width="210" height="180" rx="8" fill="#FFFFFF" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.05))"/>
+                                <rect width="210" height="100" rx="8" fill="#E2E8F0"/>
+                                <rect x="20" y="120" width="100" height="12" rx="6" fill="#1B2D4F"/>
+                                <rect x="20" y="145" width="170" height="8" rx="4" fill="#CBD5E1"/>
+                                <rect x="20" y="160" width="120" height="8" rx="4" fill="#CBD5E1"/>
+                            </g>
+                            <g transform="translate(295, 220)">
+                                <rect width="210" height="180" rx="8" fill="#FFFFFF" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.05))"/>
+                                <rect width="210" height="100" rx="8" fill="#E2E8F0"/>
+                                <rect x="20" y="120" width="120" height="12" rx="6" fill="#1B2D4F"/>
+                                <rect x="20" y="145" width="170" height="8" rx="4" fill="#CBD5E1"/>
+                                <rect x="20" y="160" width="90" height="8" rx="4" fill="#CBD5E1"/>
+                            </g>
+                            <g transform="translate(530, 220)">
+                                <rect width="210" height="180" rx="8" fill="#FFFFFF" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.05))"/>
+                                <rect width="210" height="100" rx="8" fill="#E2E8F0"/>
+                                <rect x="20" y="120" width="80" height="12" rx="6" fill="#1B2D4F"/>
+                                <rect x="20" y="145" width="170" height="8" rx="4" fill="#CBD5E1"/>
+                                <rect x="20" y="160" width="140" height="8" rx="4" fill="#CBD5E1"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Mobile Mockup -->
+                <div class="mockup-mobile">
+                    <svg viewBox="0 0 250 500" width="220" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <clipPath id="mobileClip"><rect x="10" y="10" width="230" height="480" rx="24"/></clipPath>
+                        </defs>
+                        <!-- Phone Frame -->
+                        <rect width="250" height="500" rx="30" fill="#1E293B"/>
+                        <rect x="10" y="10" width="230" height="480" rx="24" fill="#FFFFFF"/>
+                        <!-- Notch -->
+                        <rect x="90" y="10" width="70" height="20" rx="10" fill="#1E293B"/>
+                        
+                        <g clip-path="url(#mobileClip)">
+                            <!-- Hero -->
+                            <rect x="10" y="10" width="230" height="180" fill="url(#navGrad)"/>
+                            <text x="125" y="100" font-family="'Playfair Display', serif" font-style="italic" font-weight="700" font-size="24" fill="#C9A84C" text-anchor="middle">Laqatrie</text>
+                            <rect x="65" y="130" width="120" height="24" rx="12" fill="#C9A84C"/>
+                            <text x="125" y="146" font-family="'Inter', sans-serif" font-weight="600" font-size="9" fill="#FFFFFF" text-anchor="middle">Reservar Mesa</text>
+                            
+                            <!-- Content -->
+                            <rect x="10" y="190" width="230" height="300" fill="#F8F9FA"/>
+                            
+                            <g transform="translate(25, 170)">
+                                <rect width="200" height="120" rx="8" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.05))"/>
+                                <rect width="200" height="60" rx="8" fill="#E2E8F0"/>
+                                <rect x="15" y="75" width="100" height="10" rx="5" fill="#1B2D4F"/>
+                                <rect x="15" y="95" width="170" height="6" rx="3" fill="#CBD5E1"/>
+                                <rect x="15" y="105" width="120" height="6" rx="3" fill="#CBD5E1"/>
+                            </g>
+                            <g transform="translate(25, 305)">
+                                <rect width="200" height="120" rx="8" fill="#FFFFFF" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.05))"/>
+                                <rect width="200" height="60" rx="8" fill="#E2E8F0"/>
+                                <rect x="15" y="75" width="80" height="10" rx="5" fill="#1B2D4F"/>
+                                <rect x="15" y="95" width="170" height="6" rx="3" fill="#CBD5E1"/>
+                                <rect x="15" y="105" width="140" height="6" rx="3" fill="#CBD5E1"/>
+                            </g>
+
+                            <!-- Floating WA Button -->
+                            <circle cx="205" cy="450" r="20" fill="#25D366" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.2))"/>
+                            <g transform="translate(193, 438) scale(0.65)">
+                                <path fill="#FFF" d="M20.5 3.4A12.1 12.1 0 0012 0 12 12 0 001.8 17.8L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5h.1a12 12 0 0012-12 12 12 0 00-3.6-8.5zm-8.5 18c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3A9.6 9.6 0 0112 2.4a9.6 9.6 0 010 19zM17.3 14.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1s-1.2-.5-2.3-1.4c-.9-.8-1.5-1.7-1.7-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.3-.4.4-.6.1-.2 0-.4 0-.6s-.7-1.7-.9-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.1 1.4 3.4c.2.3 2.3 3.5 5.5 4.9 2.2 1 3.1 1 4.2.9 1.1-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.7-.4z"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INVERSIÓN -->
+    <section class="section-padding container">
+        <div class="reveal">
+            <h2 class="section-title">Inversión</h2>
+            <p class="section-subtitle">Precios transparentes para una solución digital completa llave en mano.</p>
+        </div>
+
+        <div class="pricing-container">
+            <!-- Main Dev -->
+            <div class="pricing-card premium reveal delay-1">
+                <h3 class="text-center">Diseño & Desarrollo Web</h3>
+                <div class="price">$400.000 <span>COP</span></div>
+                <p class="text-center text-gold">Pago único por desarrollo</p>
+                
+                <ul class="pricing-list">
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Diseño UI/UX Exclusivo</li>
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Desarrollo One-Page Responsivo</li>
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Integración con WhatsApp</li>
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> SEO Técnico Básico</li>
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Código optimizado (Score +90)</li>
+                </ul>
+
+                <div class="payment-terms">
+                    <strong>Forma de pago:</strong><br>
+                    50% Anticipo ($200.000 COP) al iniciar.<br>
+                    50% Contra entrega ($200.000 COP) al finalizar.
+                </div>
+            </div>
+
+            <!-- Maintenance -->
+            <div class="pricing-card reveal delay-2">
+                <h3 class="text-center">Infraestructura & Soporte</h3>
+                <div class="price">$50.000 <span>COP / mes</span></div>
+                <p class="text-center" style="color: var(--gray-text)">Mantenimiento continuo</p>
+                
+                <ul class="pricing-list">
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Hosting Cloud Premium (Vercel)</li>
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Certificado SSL de Seguridad</li>
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Mantenimiento preventivo</li>
+                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 2 Horas de soporte/actualizaciones al mes (Cambio de precios, fotos del menú, etc.)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. POR QUÉ AGAPAI -->
+    <section class="why-us section-padding">
+        <div class="container">
+            <div class="reveal">
+                <h2 class="section-title">¿Por qué AGAPAI?</h2>
+                <p class="section-subtitle">No somos solo desarrolladores, somos aliados estratégicos para el crecimiento de tu negocio gastronómico.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal delay-1">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h4>Expertise con IA</h4>
+                    <p>Utilizamos las últimas herramientas de Inteligencia Artificial para desarrollar más rápido y con mayor precisión técnica.</p>
+                </div>
+                <div class="feature-card reveal delay-2">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <h4>Calidad Premium</h4>
+                    <p>Diseños que no parecen plantillas. Interfaces hechas a medida que elevan la percepción de valor de Laqatrie.</p>
+                </div>
+                <div class="feature-card reveal delay-3">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
+                    </div>
+                    <h4>Soporte Continuo</h4>
+                    <p>Acompañamiento real mensual para que tu web nunca quede desactualizada ante cambios en tu menú.</p>
+                </div>
+                <div class="feature-card reveal delay-4">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h4>Resultados Medibles</h4>
+                    <p>Enfoque en la conversión: que cada visita a la web se traduzca en una mesa reservada o un domicilio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. PRÓXIMOS PASOS -->
+    <section class="section-padding container">
+        <div class="reveal">
+            <h2 class="section-title">Próximos Pasos</h2>
+            <p class="section-subtitle">El camino hacia la nueva casa digital de Laqatrie es simple y directo.</p>
+        </div>
+
+        <div class="steps-container reveal delay-1">
+            <div class="steps-line"></div>
+            
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <h4>Aprobación</h4>
+                <p>Confirmación formal de esta propuesta y alcances del proyecto.</p>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <h4>Anticipo</h4>
+                <p>Pago del 50% inicial ($200.000 COP) para asegurar cupo de desarrollo.</p>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <h4>Kickoff</h4>
+                <p>Reunión breve para recopilar logos, fotos de platos y menú actual.</p>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <h4>¡Manos a la obra!</h4>
+                <p>Iniciamos el día 1 del cronograma con el diseño y la magia digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <!-- AGAPAI Logo -->
+            <svg class="footer-logo" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="28" fill="#FFFFFF" letter-spacing="4">AGAPAI</text>
+                <circle cx="165" cy="25" r="4" fill="#C9A84C"/>
+            </svg>
+
+            <div class="footer-info">
+                <h4>Armando Blanquicet</h4>
+                <p>Director de Proyectos | AGAPAI</p>
+                <a href="mailto:ablanquicet@agapai.com.co" class="footer-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    ablanquicet@agapai.com.co
+                </a>
+                <br>
+                <a href="https://agapai.com.co" target="_blank" class="footer-link" style="color: var(--gray-text); margin-top: 5px; font-size: 0.9rem;">
+                    agapai.com.co
+                </a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2025 AGAPAI Agencia Digital. Todos los derechos reservados.<br>
+                Propuesta confidencial preparada exclusivamente para Laqatrie.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Animations Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Anima solo una vez
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
